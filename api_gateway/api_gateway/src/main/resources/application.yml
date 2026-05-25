@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: API_GATEWAY
+
+  cloud:
+    gateway:
+      routes:
+
+        - id: auth_service
+          uri: lb://AUTH_SERVICE
+          predicates:
+            - Path=/auth/**
+
+        - id: submission_service
+          uri: lb://SUBMISSION_SERVICE
+          predicates:
+            - Path=/submission/**
+
+        - id: validation_service
+          uri: lb://VALIDATION_SERVICE
+          predicates:
+            - Path=/validation/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+    register-with-eureka: true
+    fetch-registry: true
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
